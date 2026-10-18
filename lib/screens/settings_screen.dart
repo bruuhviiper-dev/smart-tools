@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../data/app_theme.dart';
 import '../l10n/strings.dart';
 import '../services/app_state.dart';
 import '../services/purchase_service.dart';
+import '../services/rate_prompt.dart';
 import 'premium_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -81,10 +81,7 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.star_rounded, color: Color(0xFFFBBF24)),
             title: Text(t.rateUs),
-            onTap: () => launchUrl(
-                Uri.parse(
-                    'https://play.google.com/store/apps/details?id=com.smarttoolbox.tools'),
-                mode: LaunchMode.externalApplication),
+            onTap: () => RatePrompt.openReview(),
           ),
           // Apenas em debug: liberar Pro para testar recursos pagos.
           if (kDebugMode && !s.isPro)
