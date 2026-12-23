@@ -25,7 +25,7 @@ android {
 
     defaultConfig {
         applicationId = "com.smarttoolbox.tools"
-        minSdk = flutter.minSdkVersion
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         multiDexEnabled = true
         versionCode = flutter.versionCode
