@@ -29,6 +29,7 @@ Future<void> main() async {
         if (PurchaseService.proProducts.contains(id)) appState.grantPro();
       })
       ..init();
+    RatePrompt.checkOnOpen();
   });
 }
 
