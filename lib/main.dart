@@ -9,6 +9,7 @@ import 'screens/home_screen.dart';
 import 'services/ads_service.dart';
 import 'services/app_state.dart';
 import 'services/purchase_service.dart';
+import 'services/rate_prompt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
