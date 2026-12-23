@@ -15,8 +15,12 @@ class AdsService {
   static const bool _useTestAds = false;
   static const _testBanner = 'ca-app-pub-3940256099942544/6300978111';
   static const _testRewarded = 'ca-app-pub-3940256099942544/5224354917';
+  static const _testNative = 'ca-app-pub-3940256099942544/2247696110';
   static const _realBanner = 'ca-app-pub-5880219350817278/4137232652';
   static const _realRewarded = 'ca-app-pub-5880219350817278/6819236312';
+  static const _realInterstitial = 'ca-app-pub-5880219350817278/8133706382';
+  static const _realAppOpen = 'ca-app-pub-5880219350817278/8361450440';
+  static const _realNative = 'ca-app-pub-5880219350817278/4253161963';
   static bool _ph(String id) => id.contains('0000000000');
 
   /// IDs de dispositivo de teste (hash do logcat). Só usados em debug.
@@ -29,6 +33,8 @@ class AdsService {
       (_useTestAds || _ph(_realBanner)) ? _testBanner : _realBanner;
   String get _rewardedUnitId =>
       (_useTestAds || _ph(_realRewarded)) ? _testRewarded : _realRewarded;
+  String get nativeUnitId =>
+      (_useTestAds || _ph(_realNative)) ? _testNative : _realNative;
 
   void init() {
     if (_init || !_supported) return;
