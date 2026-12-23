@@ -37,6 +37,7 @@ import '../tools/stopwatch_tool.dart';
 import '../tools/timer_tool.dart';
 import '../tools/vibration_tool.dart';
 import '../tools/world_clock_tool.dart';
+import '../services/ads_service.dart';
 import '../widgets/banner_ad.dart';
 import 'premium_screen.dart';
 import 'settings_screen.dart';
@@ -220,8 +221,11 @@ class _ToolCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: InkWell(
-          onTap: () => Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => tool.builder())),
+          onTap: () {
+            AdsService.instance.registerActionAndMaybeShow();
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => tool.builder()));
+          },
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Column(
